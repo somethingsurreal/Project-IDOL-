@@ -1,6 +1,36 @@
 {
-    "version": 0,
+    "version": 1,
     "name": "PlayerInputActions",
-    "maps": [],
+    "maps": [
+        {
+            "name": "GameDefault",
+            "id": "a23b3be1-5f1e-4c05-bc67-989e398bb1f8",
+            "actions": [
+                {
+                    "name": "HitNote",
+                    "type": "Button",
+                    "id": "f6fa20e2-323c-47e5-824c-1f57250ed4d0",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "f8c6d787-53ef-40e4-a9f6-e7bc633227d6",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "HitNote",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
     "controlSchemes": []
 }

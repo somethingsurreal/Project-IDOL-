@@ -85,15 +85,49 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     public @PlayerInputActions()
     {
         asset = InputActionAsset.FromJson(@"{
-    ""version"": 0,
+    ""version"": 1,
     ""name"": ""PlayerInputActions"",
-    ""maps"": [],
+    ""maps"": [
+        {
+            ""name"": ""GameDefault"",
+            ""id"": ""a23b3be1-5f1e-4c05-bc67-989e398bb1f8"",
+            ""actions"": [
+                {
+                    ""name"": ""HitNote"",
+                    ""type"": ""Button"",
+                    ""id"": ""f6fa20e2-323c-47e5-824c-1f57250ed4d0"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false,
+                    ""priority"": 0
+                }
+            ],
+            ""bindings"": [
+                {
+                    ""name"": """",
+                    ""id"": ""f8c6d787-53ef-40e4-a9f6-e7bc633227d6"",
+                    ""path"": ""<Keyboard>/space"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""HitNote"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                }
+            ]
+        }
+    ],
     ""controlSchemes"": []
 }");
+        // GameDefault
+        m_GameDefault = asset.FindActionMap("GameDefault", throwIfNotFound: true);
+        m_GameDefault_HitNote = m_GameDefault.FindAction("HitNote", throwIfNotFound: true);
     }
 
     ~@PlayerInputActions()
     {
+        UnityEngine.Debug.Assert(!m_GameDefault.enabled, "This will cause a leak and performance issues, PlayerInputActions.GameDefault.Disable() has not been called.");
     }
 
     /// <summary>
@@ -164,5 +198,116 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
     public int FindBinding(InputBinding bindingMask, out InputAction action)
     {
         return asset.FindBinding(bindingMask, out action);
+    }
+
+    // GameDefault
+    private readonly InputActionMap m_GameDefault;
+    private List<IGameDefaultActions> m_GameDefaultActionsCallbackInterfaces = new List<IGameDefaultActions>();
+    private readonly InputAction m_GameDefault_HitNote;
+    /// <summary>
+    /// Provides access to input actions defined in input action map "GameDefault".
+    /// </summary>
+    public struct GameDefaultActions
+    {
+        private @PlayerInputActions m_Wrapper;
+
+        /// <summary>
+        /// Construct a new instance of the input action map wrapper class.
+        /// </summary>
+        public GameDefaultActions(@PlayerInputActions wrapper) { m_Wrapper = wrapper; }
+        /// <summary>
+        /// Provides access to the underlying input action "GameDefault/HitNote".
+        /// </summary>
+        public InputAction @HitNote => m_Wrapper.m_GameDefault_HitNote;
+        /// <summary>
+        /// Provides access to the underlying input action map instance.
+        /// </summary>
+        public InputActionMap Get() { return m_Wrapper.m_GameDefault; }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Enable()" />
+        public void Enable() { Get().Enable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.Disable()" />
+        public void Disable() { Get().Disable(); }
+        /// <inheritdoc cref="UnityEngine.InputSystem.InputActionMap.enabled" />
+        public bool enabled => Get().enabled;
+        /// <summary>
+        /// Implicitly converts an <see ref="GameDefaultActions" /> to an <see ref="InputActionMap" /> instance.
+        /// </summary>
+        public static implicit operator InputActionMap(GameDefaultActions set) { return set.Get(); }
+        /// <summary>
+        /// Adds <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <param name="instance">Callback instance.</param>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c> or <paramref name="instance"/> have already been added this method does nothing.
+        /// </remarks>
+        /// <seealso cref="GameDefaultActions" />
+        public void AddCallbacks(IGameDefaultActions instance)
+        {
+            if (instance == null || m_Wrapper.m_GameDefaultActionsCallbackInterfaces.Contains(instance)) return;
+            m_Wrapper.m_GameDefaultActionsCallbackInterfaces.Add(instance);
+            @HitNote.started += instance.OnHitNote;
+            @HitNote.performed += instance.OnHitNote;
+            @HitNote.canceled += instance.OnHitNote;
+        }
+
+        /// <summary>
+        /// Removes <see cref="InputAction.started"/>, <see cref="InputAction.performed"/> and <see cref="InputAction.canceled"/> callbacks provided via <param cref="instance" /> on all input actions contained in this map.
+        /// </summary>
+        /// <remarks>
+        /// Calling this method when <paramref name="instance" /> have not previously been registered has no side-effects.
+        /// </remarks>
+        /// <seealso cref="GameDefaultActions" />
+        private void UnregisterCallbacks(IGameDefaultActions instance)
+        {
+            @HitNote.started -= instance.OnHitNote;
+            @HitNote.performed -= instance.OnHitNote;
+            @HitNote.canceled -= instance.OnHitNote;
+        }
+
+        /// <summary>
+        /// Unregisters <param cref="instance" /> and unregisters all input action callbacks via <see cref="GameDefaultActions.UnregisterCallbacks(IGameDefaultActions)" />.
+        /// </summary>
+        /// <seealso cref="GameDefaultActions.UnregisterCallbacks(IGameDefaultActions)" />
+        public void RemoveCallbacks(IGameDefaultActions instance)
+        {
+            if (m_Wrapper.m_GameDefaultActionsCallbackInterfaces.Remove(instance))
+                UnregisterCallbacks(instance);
+        }
+
+        /// <summary>
+        /// Replaces all existing callback instances and previously registered input action callbacks associated with them with callbacks provided via <param cref="instance" />.
+        /// </summary>
+        /// <remarks>
+        /// If <paramref name="instance" /> is <c>null</c>, calling this method will only unregister all existing callbacks but not register any new callbacks.
+        /// </remarks>
+        /// <seealso cref="GameDefaultActions.AddCallbacks(IGameDefaultActions)" />
+        /// <seealso cref="GameDefaultActions.RemoveCallbacks(IGameDefaultActions)" />
+        /// <seealso cref="GameDefaultActions.UnregisterCallbacks(IGameDefaultActions)" />
+        public void SetCallbacks(IGameDefaultActions instance)
+        {
+            foreach (var item in m_Wrapper.m_GameDefaultActionsCallbackInterfaces)
+                UnregisterCallbacks(item);
+            m_Wrapper.m_GameDefaultActionsCallbackInterfaces.Clear();
+            AddCallbacks(instance);
+        }
+    }
+    /// <summary>
+    /// Provides a new <see cref="GameDefaultActions" /> instance referencing this action map.
+    /// </summary>
+    public GameDefaultActions @GameDefault => new GameDefaultActions(this);
+    /// <summary>
+    /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "GameDefault" which allows adding and removing callbacks.
+    /// </summary>
+    /// <seealso cref="GameDefaultActions.AddCallbacks(IGameDefaultActions)" />
+    /// <seealso cref="GameDefaultActions.RemoveCallbacks(IGameDefaultActions)" />
+    public interface IGameDefaultActions
+    {
+        /// <summary>
+        /// Method invoked when associated input action "HitNote" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnHitNote(InputAction.CallbackContext context);
     }
 }
