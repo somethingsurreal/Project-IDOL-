@@ -25,27 +25,36 @@ public class RhythmInput : MonoBehaviour
     private void Update()
     {
         currentNote = songManager.GetCurrentNote();
+
     }
 
     private void OnHitNotePressed()
     {
-        if (songManager.GetSongPositionInBeats() <= (currentNote.beatPostion + perfectTimingWindow) && songManager.GetSongPositionInBeats() >= (currentNote.beatPostion - perfectTimingWindow)) {
+        float clickedTime = songManager.GetSongPositionInBeats();
+        Debug.Log("Current Beat:" + clickedTime);
+
+        if (clickedTime <= (currentNote.beatPostion + perfectTimingWindow) && clickedTime >= (currentNote.beatPostion - perfectTimingWindow)) {
             OnNoteHit?.Invoke(NoteTiming.Perfect);
+            Debug.Log("Perfect");
+            currentNote.BeatHit();
             return;
         }
-        if (songManager.GetSongPositionInBeats() <= (currentNote.beatPostion + goodTimingWindow) && songManager.GetSongPositionInBeats() >= (currentNote.beatPostion - goodTimingWindow))
+        if (clickedTime <= (currentNote.beatPostion + goodTimingWindow) && clickedTime >= (currentNote.beatPostion - goodTimingWindow))
         {
             OnNoteHit?.Invoke(NoteTiming.Good);
+            Debug.Log("Good");
+            currentNote.BeatHit();
             return;
         }
-        if (songManager.GetSongPositionInBeats() <= (currentNote.beatPostion + badTimingWindow) && songManager.GetSongPositionInBeats() >= (currentNote.beatPostion - badTimingWindow))
+        if (clickedTime <= (currentNote.beatPostion + badTimingWindow) && clickedTime >= (currentNote.beatPostion - badTimingWindow))
         {
             OnNoteHit?.Invoke(NoteTiming.Bad);
+            Debug.Log("Bad");
+            currentNote.BeatHit();
             return;
         }
-        else { Debug.Log("No Note In Range"); }
+        else { Debug.Log("Miss!"); }
 
-        Debug.Log("Current Beat:" + songManager.GetSongPositionInBeats());
     }
 
 }

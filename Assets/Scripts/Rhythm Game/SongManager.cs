@@ -6,6 +6,8 @@ public class SongManager : MonoBehaviour
 {
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private BeatMapSO beatMapSO;
+    [SerializeField] private float offset;
+
 
     private float songPositionSec;
     private float songPositionBeats;
@@ -34,11 +36,11 @@ public class SongManager : MonoBehaviour
             return;
         }
 
-        songPositionSec = (float)(AudioSettings.dspTime - songDspTime) * audioSource.pitch;
+        songPositionSec = (float)(AudioSettings.dspTime - songDspTime) * audioSource.pitch - offset;
 
         songPositionBeats = songPositionSec / secondsPerBeat;
 
-        if ((int)(songPositionBeats) == (int)beatMapSO.notes[currentNoteIndex].beatPostion)
+        if (songPositionBeats > (int)beatMapSO.notes[currentNoteIndex].beatPostion && currentNoteIndex < (int)beatMapSO.notes.Length - 1)
         {
             Debug.Log(GetCurrentNote().beatPostion);
 

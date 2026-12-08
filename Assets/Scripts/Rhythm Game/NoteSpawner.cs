@@ -1,26 +1,41 @@
+using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class NoteSpawner : MonoBehaviour
 {
     [SerializeField] private SongManager songManager;
     [SerializeField] private GameObject notePrefab;
-    [SerializeField] private GameObject spawnPad;
-    [SerializeField] private GameObject playerPad;
+    [Header("Settings")]
+    [SerializeField] private float beatsShownInAdvance;
+    
+    private BeatMapSO mBeatMapSO;
+    private int nextNoteIndex;
 
-    private Vector3 spawnPosition;
-    private Vector3 playerPosition;
     private void Start()
     {
-        songManager.OnBeat += SpawnNote;
+        nextNoteIndex = 0;
+        mBeatMapSO = songManager.GetBeatMapSO();
+    }
 
-        spawnPosition = spawnPad.transform.position;
-        playerPosition = playerPad.transform.position;
+    private void Update()
+    {
+        SpawnNote();
     }
 
     private void SpawnNote()
     {
-        NoteObject note = Instantiate(notePrefab,spawnPosition,Quaternion.identity).GetComponent<NoteObject>();
-        note.Init(spawnPosition, playerPosition, songManager);
+        float spawningWindow = songManager.GetSongPositionInBeats() + beatsShownInAdvance;
+
+        while(nextNoteIndex < mBeatMapSO.notes.Length && mBeatMapSO.notes[nextNoteIndex].beatPostion < spawningWindow) 
+        {
+            Note nextNote = mBeatMapSO.notes[nextNoteIndex];
+            
+            Debug.Log("Spawned Note of Beat:" + nextNote.beatPostion);
+
+            nextNoteIndex++;
+        }
     }
+
     
 }
