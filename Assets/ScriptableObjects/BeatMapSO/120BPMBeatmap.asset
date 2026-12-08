@@ -15,7 +15,22 @@ MonoBehaviour:
   rhythmSong: {fileID: 11400000, guid: c26fc5ad93bfdd54b9bff4dc25bc62c5, type: 2}
   notes:
   - beatPostion: 4
+    isHit: 1
   - beatPostion: 8
+    isHit: 1
   - beatPostion: 12
+    isHit: 1
   - beatPostion: 14
+    isHit: 1
   - beatPostion: 16
+    isHit: 1
+  - beatPostion: 18
+    isHit: 1
+  - beatPostion: 18.5
+    isHit: 1
+  - beatPostion: 19
+    isHit: 1
+  - beatPostion: 19.5
+    isHit: 1
+  - beatPostion: 22
+    isHit: 1

@@ -5,7 +5,7 @@ public class Note
 {
     public float beatPostion;
 
-    private bool isHit;
+    public bool isHit;
     public bool IsBeatHit()
     {
         return isHit;

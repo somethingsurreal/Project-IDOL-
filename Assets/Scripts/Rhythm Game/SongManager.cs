@@ -40,11 +40,12 @@ public class SongManager : MonoBehaviour
 
         songPositionBeats = songPositionSec / secondsPerBeat;
 
-        if (songPositionBeats > (int)beatMapSO.notes[currentNoteIndex].beatPostion && currentNoteIndex < (int)beatMapSO.notes.Length - 1)
+        float hitWindow = 0.2f;
+        while (songPositionBeats > beatMapSO.notes[currentNoteIndex].beatPostion + hitWindow && currentNoteIndex < beatMapSO.notes.Length - 1)
         {
-            Debug.Log(GetCurrentNote().beatPostion);
-
             currentNoteIndex++;
+
+            Debug.Log(GetCurrentNote().beatPostion);
         }
 
         if (songPositionSec > lastBeat + secondsPerBeat)

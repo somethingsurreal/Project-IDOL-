@@ -1,16 +1,20 @@
-using System.Runtime.CompilerServices;
-using Unity.VisualScripting;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class NoteSpawner : MonoBehaviour
 {
     [SerializeField] private SongManager songManager;
-    [SerializeField] private GameObject notePrefab;
+    [SerializeField] private Transform trackParentObject;
     [Header("Settings")]
+    [SerializeField] private GameObject notePrefab;
     [SerializeField] private float beatsShownInAdvance;
-    
+    [SerializeField] private float pixelsPerBeat;
+    [SerializeField] private float positionOffset;
+
     private BeatMapSO mBeatMapSO;
     private int nextNoteIndex;
+    private Dictionary<Note,GameObject> noteObjectList;
 
     private void Start()
     {
@@ -23,6 +27,7 @@ public class NoteSpawner : MonoBehaviour
         SpawnNote();
     }
 
+    private float spawnY = -350f;
     private void SpawnNote()
     {
         float spawningWindow = songManager.GetSongPositionInBeats() + beatsShownInAdvance;
@@ -31,11 +36,18 @@ public class NoteSpawner : MonoBehaviour
         {
             Note nextNote = mBeatMapSO.notes[nextNoteIndex];
             
-            Debug.Log("Spawned Note of Beat:" + nextNote.beatPostion);
+            GameObject newNote = Instantiate(notePrefab, trackParentObject);
+            RectTransform newNoteTransform = newNote.GetComponent<RectTransform>();
+            newNoteTransform.anchoredPosition = new Vector2(nextNote.beatPostion * pixelsPerBeat + positionOffset, spawnY);
+
 
             nextNoteIndex++;
         }
     }
 
-    
+    public Dictionary<Note,GameObject> GetNoteObjectList()
+    {
+        return noteObjectList;
+    }
+
 }
